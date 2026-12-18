@@ -1,7 +1,614 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<title>Cirrus-Search</title>
-<h1>Cirrus-Search</h1>
-<p>Project website coming soon.</p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Cirrus-Search · Self-Improving Search Agents</title>
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="assets/cirrus-search-lens.ico">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="leaderboard.css">
+  <link rel="stylesheet" href="peer-results.css">
+  <link rel="stylesheet" href="task-synthesis.css">
+  <script src="task-synthesis.js" defer></script>
+  <script src="anchor-folders.js" defer></script>
+  <script src="evidence-graph.js" defer></script>
+  <link rel="stylesheet" href="synthesis-map.css">
+  <script src="synthesis-map.js" defer></script>
+  <link rel="stylesheet" href="training.css">
+  <script src="training.js" defer></script>
+  <script src="story.js" defer></script>
+  <script src="citation.js" defer></script>
+  <script src="leaderboard.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#results">Skip to results</a>
+  <div class="nav-rail">
+    <nav class="project-nav" aria-label="Project navigation">
+      <a class="nav-name" href="#top" aria-label="Cirrus-Search, back to top">Cirrus-Search</a>
+      <button class="section-toggle" type="button" aria-expanded="false" aria-controls="project-sections"><span>Overview</span></button>
+      <div class="nav-links" id="project-sections">
+        <a href="#top">Overview</a>
+        <a href="#results">Results</a>
+        <a href="#task-synthesis">Task Synthesis</a>
+        <a href="#training">Training</a>
+      </div>
+    </nav>
+  </div>
+  <header class="hero" aria-labelledby="title">
+    <div class="hero-heading">
+      <p class="project-wordmark"><img src="assets/cirrus-search-lens.png" width="52" height="52" alt=""><span>Cirrus-Search</span></p>
+      <h1 id="title">
+        <span>Training at the Capability Frontier: <span class="title-term">Self-Improving</span></span>
+        <span>Search Agents via <span class="title-term">Policy-Guided</span> <span class="title-term">Task Synthesis</span></span>
+      </h1>
+    </div>
+    <div class="hero-credits">
+      <ul class="authors" aria-label="Authors">
+        <li><a href="https://siqi.fyi/" target="_blank" rel="noopener">Siqi Miao</a><sup>1,2</sup></li>
+        <li><a href="https://xuehan-xiong.github.io/" target="_blank" rel="noopener">Xuehan Xiong</a><sup>2</sup></li>
+        <li><a href="https://www.linkedin.com/in/youbao-tang-8a154285/" target="_blank" rel="noopener">Youbao Tang</a><sup>2</sup></li>
+        <li><a href="https://www.linkedin.com/in/bo-wu-2384bb4/" target="_blank" rel="noopener">Bo Wu</a><sup>2</sup></li>
+        <li><a href="https://sites.google.com/view/panli-purdue" target="_blank" rel="noopener">Pan Li</a><sup>1,3</sup></li>
+        <li><a href="https://www.linkedin.com/in/ting-yu-2954b94/" target="_blank" rel="noopener">Ting Yu</a><sup>2</sup></li>
+      </ul>
+      <ul class="affils" aria-label="Affiliations">
+        <li><sup>1</sup><span><img class="gt-wordmark" src="assets/georgia-tech.png" width="660" height="114" alt="Georgia Institute of Technology"></span></li>
+        <li><sup>2</sup><span><img src="assets/google-cloud.svg" width="36" height="28" alt="">Google Cloud AI</span></li>
+        <li><sup>3</sup><span><img class="research-wordmark" src="assets/google-research.png" width="690" height="99" alt="Google Research"></span></li>
+      </ul>
+      <p class="mtc-credit">Trained on Google Cloud’s Managed Training Clusters (<a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/training-clusters/overview">MTC<img src="assets/project-website-icon.svg" alt="" width="10" height="10"></a>).</p>
+    </div>
+    <nav class="resources" aria-label="Project resources">
+      <a class="resource" href="https://arxiv.org/abs/2612.28290" target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l4 4.5v14H6z M14 2.5v5h4 M9 11h6 M9 14h6 M9 17h4"/></svg>
+        <span>Paper</span>
+      </a>
+      <a class="resource" href="https://huggingface.co/cirrus-agents/Cirrus-Search-35B" target="_blank" rel="noopener"><img src="assets/hugging-face.svg" alt="" width="20" height="20"><span>Hugging Face</span></a>
+      <a class="resource" href="https://github.com/cirrus-agents/cirrus-search" target="_blank" rel="noopener"><img src="assets/github.svg" alt="" width="20" height="20"><span>GitHub</span></a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="chapter" id="results" aria-labelledby="results-title">
+      <div class="section-intro">
+        <h2 id="results-title">Results</h2>
+        <p class="chapter-subtitle">We post-trained <strong>Cirrus-Search-35B</strong> from Qwen3.5-35B-A3B and use the same checkpoint for its multi-agent variant, <strong>Cirrus-Search-35B-M</strong>.</p>
+      </div>
+      <figure class="results-panel benchmark-chart" aria-labelledby="benchmark-title" id="frontier-leaderboard">
+        <figcaption>
+          <h3 class="results-panel-title" id="benchmark-title"><span>Cirrus-Search <span class="versus">vs.</span> frontier models</span></h3>
+        </figcaption>
+        <div class="frontier-explorer" hidden>
+          <div class="field-layout"></div>
+        </div>
+        <span class="visually-hidden" aria-live="polite" id="field-status"></span>
+        <div class="field-source">
+          <p class="matrix-help" hidden>Scores (%) · Select a benchmark heading to sort the peers.</p>
+          <div class="field-scroll" tabindex="0" role="region" aria-label="Benchmark score matrix">
+            <table>
+              <caption class="visually-hidden">Reported percentages. HLE uses tools. A dash indicates an unreported score.</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">Browse<wbr>Comp</th><th scope="col">HLE</th><th scope="col">Deep<wbr>Search<wbr>QA</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Claude Fable 5</th><td data-featured>87.4</td><td>63.9 <small>full</small></td><td>94.2</td></tr>
+                <tr><th scope="row">Claude Fable 5.1</th><td>—</td><td data-featured>65.6 <small>full</small></td><td>—</td></tr>
+                <tr><th scope="row">Claude Mythos 5</th><td data-featured>88.0</td><td>—</td><td>—</td></tr>
+                <tr><th scope="row">Claude Opus 4.5</th><td>—</td><td>—</td><td data-featured>80.0</td></tr>
+                <tr><th scope="row">Claude Opus 4.6</th><td>83.7</td><td data-featured>53.1 <small>full</small></td><td>91.3</td></tr>
+                <tr><th scope="row">Claude Opus 4.7</th><td>79.3</td><td>54.7 <small>full</small></td><td data-featured>89.1</td></tr>
+                <tr><th scope="row">Claude Opus 4.8</th><td data-featured>84.3</td><td data-featured>57.9 <small>full</small></td><td data-featured>93.1</td></tr>
+                <tr><th scope="row">Claude Opus 5</th><td data-featured>90.8</td><td>64.7 <small>full</small></td><td data-featured>95.0</td></tr>
+                <tr><th scope="row">Claude Opus 5.5</th><td>90.8</td><td data-featured>67.7 <small>full</small></td><td>—</td></tr>
+                <tr><th scope="row">Claude Sonnet 4.6</th><td>—</td><td data-featured>49.0 <small>full</small></td><td>—</td></tr>
+                <tr><th scope="row">DeepSeek-V4-Flash</th><td>73.2</td><td>45.1 <small>text-only</small></td><td data-featured>90.6</td></tr>
+                <tr><th scope="row">DeepSeek-V4-Pro</th><td data-featured>83.4</td><td>48.2 <small>text-only</small></td><td data-featured>88.7</td></tr>
+                <tr><th scope="row">DeepSeek-V4.1-Flash</th><td>—</td><td data-featured>63.9 <small>full</small></td><td>—</td></tr>
+                <tr><th scope="row">GLM-5.3</th><td>—</td><td data-featured>62.5 <small>full</small></td><td>—</td></tr>
+                <tr><th scope="row">GLM-5.3-Flash</th><td data-featured>86.6</td><td>55.3 <small>full</small></td><td>—</td></tr>
+                <tr><th scope="row">GPT-5 Pro</th><td>—</td><td>—</td><td data-featured>79.0</td></tr>
+                <tr><th scope="row">GPT-5.4</th><td>82.7</td><td>52.1 <small>full</small></td><td data-featured>78.6</td></tr>
+                <tr><th scope="row">GPT-5.5</th><td>84.4</td><td data-featured>52.2 <small>full</small></td><td>95.5</td></tr>
+                <tr><th scope="row">GPT-5.6 Luna</th><td data-featured>83.3</td><td>—</td><td>—</td></tr>
+                <tr><th scope="row">GPT-5.6 Sol</th><td data-featured>90.4</td><td data-featured>58.0 <small>full</small></td><td>—</td></tr>
+                <tr><th scope="row">GPT-5.6 Terra</th><td data-featured>87.5</td><td>—</td><td>—</td></tr>
+                <tr><th scope="row">GPT-6 Astra</th><td data-featured>91.5</td><td>57.2 <small>full</small></td><td>—</td></tr>
+                <tr><th scope="row">Kimi K2.5</th><td>74.9</td><td>50.2 <small>full</small></td><td data-featured>89.0</td></tr>
+                <tr><th scope="row">Kimi K2.6</th><td>83.2</td><td data-featured>54.0 <small>full</small></td><td data-featured>92.5</td></tr>
+                <tr><th scope="row">Kimi K3</th><td data-featured>91.2</td><td data-featured>56.0 <small>full</small></td><td data-featured>95.0</td></tr>
+                <tr><th scope="row">MiniMax M3</th><td data-featured>83.5</td><td>—</td><td>—</td></tr>
+                <tr><th scope="row">Qwen3.5-35B-A3B</th><td data-featured>61.0</td><td data-featured>47.4 <small>text-only</small></td><td data-featured>68.5</td></tr>
+                <tr><th scope="row">Qwen3.5-397B-A17B</th><td>78.6</td><td>48.3 <small>text-only</small></td><td data-featured>82.1</td></tr>
+                <tr><th scope="row">Qwen3.8-Max</th><td>—</td><td data-featured>56.2 <small>full</small></td><td>—</td></tr>
+                <tr><th scope="row">Cirrus-Search-35B</th><td data-featured>85.6</td><td data-featured>55.4 <small>text-only</small></td><td data-featured>88.0</td></tr>
+                <tr><th scope="row">Cirrus-Search-35B-M</th><td data-featured>89.1</td><td data-featured>59.4 <small>text-only</small></td><td data-featured>90.9</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="comparison-card" role="group" aria-label="Head-to-head comparison" hidden>
+          <div class="compare-pair" role="group" aria-label="Models to compare">
+            <label class="model-choice ours-choice" for="comparison-ours">Our model
+              <select class="compare-reference" id="comparison-ours"></select>
+            </label>
+            <span aria-hidden="true">vs.</span>
+            <label class="model-choice baseline-choice" for="comparison-baseline">Baseline
+              <select class="compare-peer" id="comparison-baseline"></select>
+            </label>
+            <button type="button" class="comparison-toggle" aria-expanded="true" aria-controls="comparison-scores" aria-label="Collapse comparison"></button>
+          </div>
+          <div id="comparison-scores"></div>
+        </div>
+      </figure>
+
+      <figure class="peer-results" id="results-live" aria-labelledby="peer-title">
+        <div class="results-panel peer-comparison">
+          <h3 class="results-panel-title" id="peer-title"><span>Cirrus-Search <span class="versus">vs.</span> leading ≤35B search agents</span></h3>
+          <div class="peer-grid">
+            <table class="peer-matrix">
+              <caption class="visually-hidden">Live web search results for systems with 35B parameters or fewer. The two Cirrus configurations are listed first. All scores are percentages.</caption>
+              <thead><tr>
+                <th scope="col">Search agent <small>Parameters</small></th>
+                <th scope="col" aria-sort="descending"><span>Browse<wbr>Comp</span><small>Accuracy (%)</small></th>
+                <th scope="col"><span>HLE with tools</span><small>Accuracy (%)</small></th>
+                <th scope="col"><span>Deep<wbr>Search<wbr>QA</span><small>Macro F1 (%)</small></th>
+                <th scope="col"><span>Wide<wbr>Search</span><small>Item F1 (%)</small></th>
+              </tr></thead>
+              <tbody class="cirrus-rows" aria-label="Cirrus configurations">
+                <tr><th scope="row"><span class="peer-label"><span>Cirrus-Search-35B</span><small>35B</small></span></th><td><span class="score-tile">85.6</span></td><td><span class="score-tile">55.4</span></td><td><span class="score-tile">88.0</span></td><td><span class="score-tile">79.5</span></td></tr>
+                <tr data-multi-agent><th scope="row"><span class="peer-label"><span>Cirrus-Search-35B-M</span><small>35B</small></span></th><td><span class="score-tile">89.1</span></td><td><span class="score-tile">59.4</span></td><td><span class="score-tile">90.9</span></td><td class="unreported">—</td></tr>
+              </tbody>
+              <tbody class="peer-rows" aria-label="Other systems">
+                <tr><th scope="row"><span class="peer-label"><span>Nex-N2.5-mini</span><small>35B</small></span></th><td><span class="score-tile">83.4</span></td><td class="unreported">—</td><td class="unreported">—</td><td class="unreported">—</td></tr>
+                <tr><th scope="row"><span class="peer-label"><span>Iris-mini</span><small>35B</small></span></th><td><span class="score-tile">82.2</span></td><td><span class="score-tile">52.3</span></td><td><span class="score-tile">86.9</span></td><td class="unreported">—</td></tr>
+                <tr><th scope="row"><span class="peer-label"><span>Sage-A1.5</span><small>35B</small></span></th><td><span class="score-tile">81.7</span></td><td><span class="score-tile">55.1</span></td><td class="unreported">—</td><td class="unreported">—</td></tr>
+                <tr><th scope="row"><span class="peer-label"><span>Inkling 2 Mini</span><small>26B</small></span></th><td><span class="score-tile">79.0</span></td><td class="unreported">—</td><td><span class="score-tile">85.3</span></td><td class="unreported">—</td></tr>
+                <tr><th scope="row"><span class="peer-label"><span>XYZ-Aquila-mini</span><small>35B</small></span></th><td><span class="score-tile">78.8</span></td><td><span class="score-tile">51.1</span></td><td><span class="score-tile">89.5</span></td><td><span class="score-tile">80.8</span></td></tr>
+                <tr><th scope="row"><span class="peer-label"><span>BigBang-V1</span><small>35B</small></span></th><td><span class="score-tile">76.5</span></td><td><span class="score-tile">50.3</span></td><td class="unreported">—</td><td class="unreported">—</td></tr>
+                <tr><th scope="row"><span class="peer-label"><span>Agents-A1</span><small>35B</small></span></th><td><span class="score-tile">75.5</span></td><td><span class="score-tile">47.6</span></td><td class="unreported">—</td><td class="unreported">—</td></tr>
+                <tr><th scope="row"><span class="peer-label"><span>Nex-N2-mini</span><small>35B</small></span></th><td><span class="score-tile">74.1</span></td><td><span class="score-tile" title="Evaluated by XYZ AI Lab">37.1</span></td><td><span class="score-tile" title="Evaluated by XYZ AI Lab">87.2</span></td><td><span class="score-tile">62.0</span></td></tr>
+                <tr><th scope="row"><span class="peer-label"><span>Traverse-35B</span><small>35B</small></span></th><td><span class="score-tile">72.8</span></td><td class="unreported">—</td><td><span class="score-tile">82.8</span></td><td><span class="score-tile">72.1</span></td></tr>
+                <tr><th scope="row"><span class="peer-label"><span>FORT-Searcher</span><small>30B</small></span></th><td><span class="score-tile">72.2</span></td><td class="unreported">—</td><td class="unreported">—</td><td class="unreported">—</td></tr>
+                <tr><th scope="row"><span class="peer-label"><span>Apodex-1.0-mini</span><small>35B</small></span></th><td><span class="score-tile">71.5</span></td><td><span class="score-tile">46.8</span></td><td><span class="score-tile">82.2</span></td><td class="unreported">—</td></tr>
+                <tr><th scope="row"><span class="peer-label"><span>SearchArt-27B</span><small>27B</small></span></th><td><span class="score-tile">70.1</span></td><td class="unreported">—</td><td class="unreported">—</td><td><span class="score-tile">64.0</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </figure>
+
+      <details class="results-panel fixed-result" id="results-fixed">
+        <summary>
+          <strong class="results-panel-title"><span>Cirrus-Search on BrowseComp-Plus</span></strong>
+          <span class="fixed-summary-line">
+            <span class="fixed-summary-text"><span class="fixed-accuracy"><b>95.54%</b> accuracy</span> <span class="fixed-summary-dot" aria-hidden="true">·</span> <span>Ahead of #1 on the public leaderboard</span></span>
+          </span>
+        </summary>
+        <div class="fixed-comparison">
+          <table aria-describedby="fixed-result-note">
+            <caption class="visually-hidden">Table 3. BrowseComp-Plus fixed-corpus accuracy and selected public leaderboard entries.</caption>
+            <thead><tr><th scope="col">System</th><th scope="col">Retriever</th><th scope="col">Published rank</th><th scope="col">Accuracy (%)</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Cirrus-Search-35B</th><td>BM25</td><td>—</td><td>95.54</td></tr>
+                <tr><th scope="row">GPT-5</th><td>Hybrid Qwen2-7B + Reason-ModernColBERT</td><td>1</td><td>95.18</td></tr>
+                <tr><th scope="row">GLM-5.1-FP8</th><td>Hybrid BM25 + Qwen3-Embed-8B</td><td>2</td><td>90.72</td></tr>
+                <tr><th scope="row">GPT-5.5</th><td>BM25 + Question’s Gambit</td><td>4</td><td>90.48</td></tr>
+                <tr><th scope="row">GPT-5</th><td>Qwen3-Embed-8B</td><td>9</td><td>84.58</td></tr>
+                <tr><th scope="row">oss-120b-high</th><td>Agent-ModernColBERT</td><td>16</td><td>72.53</td></tr>
+                <tr><th scope="row">GPT-6-luna</th><td>BM25 (Marina)</td><td>18</td><td>71.93</td></tr>
+                <tr><th scope="row">Tongyi-DeepResearch-30B-A3B</th><td>AgentIR-4B</td><td>21</td><td>68.07</td></tr>
+                <tr><th scope="row">OpenResearcher</th><td>Qwen3-Embed-8B</td><td>28</td><td>60.92</td></tr>
+            </tbody>
+          </table>
+          <p id="fixed-result-note">Published ranks are from the <a href="https://huggingface.co/datasets/Tevatron/BrowseComp-Plus-results/blob/11cd1768405cf2d505bb27b9f2a1ad68e797c998/agent_results.csv">December 16, 2026 leaderboard snapshot</a>.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="chapter" id="task-synthesis" aria-labelledby="synthesis-title">
+      <header class="synthesis-intro">
+        <h2 id="synthesis-title">Task Synthesis</h2>
+        <p class="chapter-subtitle method-subtitle">We generate training questions that challenge a search agent to piece together clues from multiple pages. <br>Two synthesis loops use the agent’s own search attempts to decide which drafts to keep or revise.</p>
+      </header>
+      <div id="synthesis-map" class="synthesis-card">
+        <h3 class="results-panel-title" id="synthesis-map-title"><span>From evidence graphs to search questions</span></h3>
+        <div class="composition">
+          <div class="shared">
+            <h3 id="map-graph-title">Example evidence graph</h3>
+            <p class="entity-key">A–J represent different entities.</p>
+            <svg class="cirrus-column" viewBox="0 0 276 223" width="276" height="223" role="img" aria-labelledby="map-graph-title" aria-describedby="map-graph-description">
+                <desc id="map-graph-description">Read each column from top to bottom. The last claim in every column identifies the same actor, X.</desc>
+                <defs>
+                  <g id="map-claim">
+                    <path d="M7 16h9" stroke="currentColor" stroke-width="1.2"/>
+                    <circle cx="7" cy="16" r="2.5" fill="white" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M18 0h65l6 6v24q0 2-2 2H18q-2 0-2-2V2q0-2 2-2Z" fill="#fbfdff" stroke="currentColor" stroke-opacity=".5"/>
+                    <path d="M17 1h66l5 5v4H17Z" fill="currentColor" fill-opacity=".13"/>
+                    <path d="M83 1v5h5" fill="none" stroke="currentColor" stroke-opacity=".5"/>
+                    <path d="M22 5h14m3 0h5" stroke="currentColor" stroke-linecap="round"/>
+                  </g>
+                  <path id="map-hop" d="M7 19v40M4 40l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" fill="none"/>
+                  <path id="map-to-answer" d="M7 19v23M4 39l3 3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+                </defs>
+                <g id="map-graph-claims" font-size="13.8" fill="#1d334a" text-anchor="middle">
+                  <g class="chain" color="#366b91" transform="translate(0 52)">
+                    <g class="fact"><use href="#map-claim"/><text x="52.5" y="26">A hired B</text><use href="#map-hop"/></g>
+                    <g class="fact" transform="translate(0 46)"><use href="#map-claim"/><text x="52.5" y="26">B wrote C</text><use href="#map-hop"/></g>
+                    <g class="fact" transform="translate(0 92)"><use href="#map-claim"/><text x="52.5" y="26">C stars <tspan fill="#205b93" font-weight="700">X</tspan></text><use href="#map-to-answer"/></g>
+                  </g>
+                  <g class="chain" color="#48786f" transform="translate(92 52)">
+                    <g class="fact"><use href="#map-claim"/><text x="52.5" y="26">D edits E</text><use href="#map-hop"/></g>
+                    <g class="fact" transform="translate(0 46)"><use href="#map-claim"/><text x="52.5" y="26">E ran F</text><use href="#map-hop"/></g>
+                    <g class="fact" transform="translate(0 92)"><use href="#map-claim"/><text x="52.5" y="26">F quotes <tspan fill="#205b93" font-weight="700">X</tspan></text><use href="#map-to-answer"/></g>
+                  </g>
+                  <g class="chain" color="#735f86" transform="translate(184 6)">
+                    <g class="fact"><use href="#map-claim"/><text x="52.5" y="26">G owns H</text><use href="#map-hop"/></g>
+                    <g class="fact" transform="translate(0 46)"><use href="#map-claim"/><text x="52.5" y="26">H funds I</text><use href="#map-hop"/></g>
+                    <g class="fact" transform="translate(0 92)"><use href="#map-claim"/><text x="52.5" y="26">I hired J</text><use href="#map-hop"/></g>
+                    <g class="fact" transform="translate(0 138)"><use href="#map-claim"/><text x="52.5" y="26">J cast <tspan fill="#205b93" font-weight="700">X</tspan></text><use href="#map-to-answer"/></g>
+                  </g>
+                  <g fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 190 Q7 194 14 194 H68 Q79 194 88 201" stroke="#82a8c8"/>
+                    <path d="M99 190V197" stroke="#74a394"/>
+                    <path d="M191 190 Q191 194 184 194 H130 Q119 194 110 201" stroke="#aa94bf"/>
+                  </g>
+                  <circle cx="99" cy="206" r="13" fill="#e6f1fe" stroke="#91b4d2"/>
+                  <text x="99" y="211.5" font-size="18" fill="#205b93" font-weight="700">X</text>
+                  <text x="120" y="215" font-size="16.5" fill="#223f58" text-anchor="start" font-weight="700">Reference answer</text>
+                </g>
+            </svg>
+            <button type="button" class="watch-loop watch-graph" data-film="graph" aria-haspopup="dialog" aria-controls="map-loop-film"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.4" stroke="currentColor"/><path d="m8 6.5 5.6 3.5L8 13.5Z" fill="currentColor"/></svg><span>Watch how the graph is built</span></button>
+          </div>
+<svg class="branches" aria-hidden="true"><defs><marker id="map-flow-head" viewBox="0 0 8 8" refX="6.1" refY="4" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1.1 L6 4 L1 6.9" fill="none" stroke="#628599" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35"/></marker></defs><path class="feed"/><circle class="fork" r="2.2"/><path class="to-generator" marker-end="url(#map-flow-head)"/><path class="to-generator" marker-end="url(#map-flow-head)"/></svg>
+<div class="loops"><figure class="loop route0" aria-labelledby="map-title-0">
+              <div class="caption">
+                <div class="loop-heading"><h3 id="map-title-0">High-throughput loop</h3><button class="expand-loop" type="button" aria-haspopup="dialog" aria-label="Enlarge High-throughput loop" title="Enlarge diagram"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5m0-5L9 7M7 14H2V9m0 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                <p class="loop-purpose">Screens drafts in batches to scale up synthesis.</p>
+                <button type="button" class="watch-loop" data-film="throughput" aria-haspopup="dialog" aria-controls="map-loop-film" aria-describedby="map-title-0"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.4" stroke="currentColor"/><path d="m8 6.5 5.6 3.5L8 13.5Z" fill="currentColor"/></svg><span>Watch how the loop works</span></button>
+              </div>
+<svg class="ring" viewBox="-4 -8 528 321" role="group" aria-label="High-throughput loop modules">
+<image href="assets/synthesis-ring-a.webp" width="520" height="305" preserveAspectRatio="none" aria-hidden="true"/><path d="M326 218 C334 210 342.5 197.5 346.5 186" fill="none" stroke="#748b97" stroke-width="1.2" stroke-dasharray="4.2 3.1"/>
+<g role="button" tabindex="0" aria-label="Generator" aria-describedby="desc-0-generator" data-key="generator" style="--role:#245b8e"><circle class="hit" cx="138" cy="90" r="25"/><rect class="hit" x="28.0" y="73" width="126.0" height="31"/><circle class="halo" cx="138" cy="90" r="21"/><text class="node-label" x="113" y="90" text-anchor="end"><tspan x="113" dy="0">Generator</tspan></text></g><g role="button" tabindex="0" aria-label="Proposal screening" aria-describedby="desc-0-screening" data-key="screening" style="--role:#704168"><circle class="hit" cx="209" cy="50" r="25"/><rect class="hit" x="37.0" y="-1" width="188.0" height="65"/><circle class="halo" cx="209" cy="50" r="21"/><text class="node-label" x="203" y="16" text-anchor="end"><tspan x="203" dy="0">Proposal screening</tspan></text></g><g role="button" tabindex="0" aria-label="Quality critic" aria-describedby="desc-0-critic" data-key="critic" style="--role:#704168"><circle class="hit" cx="311" cy="50" r="25"/><rect class="hit" x="295.0" y="-1" width="155.0" height="65"/><circle class="halo" cx="311" cy="50" r="21"/><text class="node-label" x="320" y="16" text-anchor="start"><tspan x="320" dy="0">Quality critic</tspan></text></g><g role="button" tabindex="0" aria-label="Selected draft" aria-describedby="desc-0-selected" data-key="selected" style="--role:#526572"><circle class="hit" cx="409" cy="152" r="25"/><rect class="hit" x="393.0" y="132" width="119.0" height="41"/><circle class="halo" cx="409" cy="152" r="21"/><text class="node-label" x="436" y="149" text-anchor="start"><tspan x="436" dy="0">Selected</tspan><tspan x="436" dy="17">draft</tspan></text></g><g role="button" tabindex="0" aria-label="Blind solver" aria-describedby="desc-0-solver" data-key="solver" style="--role:#245b8e"><circle class="hit" cx="260" cy="261" r="25"/><rect class="hit" x="202.0" y="247" width="116.0" height="61"/><circle class="halo" cx="260" cy="261" r="21"/><text class="node-label" x="260" y="301" text-anchor="middle"><tspan x="260" dy="0">Blind solver</tspan></text></g><g role="button" tabindex="0" aria-label="Return for revision" aria-describedby="desc-0-revision" data-key="revision" style="--role:#526572"><rect class="hit" x="180" y="129" width="160" height="48"/><rect class="halo" x="183" y="133" width="154" height="39" rx="8"/></g><g role="button" tabindex="0" aria-label="Accepted QA pair" aria-describedby="desc-0-accepted" data-key="accepted" style="--role:#186952"><circle class="hit" cx="78" cy="275" r="25"/><rect class="hit" x="2.0" y="261" width="152.0" height="48"/><circle class="halo" cx="78" cy="275" r="12"/><text class="node-label" x="78" y="302" text-anchor="middle"><tspan x="78" dy="0">Accepted QA pair</tspan></text></g></svg>
+
+<div hidden><span id="desc-0-generator">Writes a batch of questions from different combinations of clues that lead to the same answer.</span><span id="desc-0-screening">Discards drafts with invalid evidence references, answer leakage, or obvious search shortcuts.</span><span id="desc-0-critic">Ranks the surviving drafts by clarity, difficulty, and support from the cited evidence.</span><span id="desc-0-selected">Only the highest-ranked draft that meets the quality criteria advances to blind solving.</span><span id="desc-0-solver">Receives only the question and tries to answer it using search and page visits.</span><span id="desc-0-revision">When screening or the critic flags a defect, the generator uses that feedback to revise the draft.</span><span id="desc-0-accepted">A correct answer reached through sustained search qualifies the question for acceptance.</span></div></figure><figure class="loop route1" aria-labelledby="map-title-1">
+              <div class="caption">
+                <div class="loop-heading"><h3 id="map-title-1">Verification-guided loop</h3><button class="expand-loop" type="button" aria-haspopup="dialog" aria-label="Enlarge Verification-guided loop" title="Enlarge diagram"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5m0-5L9 7M7 14H2V9m0 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                <p class="loop-purpose">Verifies each clue to improve question quality.</p>
+                <button type="button" class="watch-loop" data-film="verification" aria-haspopup="dialog" aria-controls="map-loop-film" aria-describedby="map-title-1"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.4" stroke="currentColor"/><path d="m8 6.5 5.6 3.5L8 13.5Z" fill="currentColor"/></svg><span>Watch how the loop works</span></button>
+              </div>
+<svg class="ring" viewBox="-4 -8 528 321" role="group" aria-label="Verification-guided loop modules">
+<image href="assets/synthesis-ring-b.webp" width="520" height="305" preserveAspectRatio="none" aria-hidden="true"/>
+<g role="button" tabindex="0" aria-label="Generator" aria-describedby="desc-1-generator" data-key="generator" style="--role:#245b8e"><circle class="hit" cx="138" cy="90" r="25"/><rect class="hit" x="28.0" y="73" width="126.0" height="31"/><circle class="halo" cx="138" cy="90" r="21"/><text class="node-label" x="113" y="90" text-anchor="end"><tspan x="113" dy="0">Generator</tspan></text></g><g role="button" tabindex="0" aria-label="Proposal screening" aria-describedby="desc-1-screening" data-key="screening" style="--role:#704168"><circle class="hit" cx="209" cy="50" r="25"/><rect class="hit" x="37.0" y="-1" width="188.0" height="65"/><circle class="halo" cx="209" cy="50" r="21"/><text class="node-label" x="203" y="16" text-anchor="end"><tspan x="203" dy="0">Proposal screening</tspan></text></g><g role="button" tabindex="0" aria-label="Quality critic" aria-describedby="desc-1-critic" data-key="critic" style="--role:#704168"><circle class="hit" cx="311" cy="50" r="25"/><rect class="hit" x="295.0" y="-1" width="155.0" height="65"/><circle class="halo" cx="311" cy="50" r="21"/><text class="node-label" x="320" y="16" text-anchor="start"><tspan x="320" dy="0">Quality critic</tspan></text></g><g role="button" tabindex="0" aria-label="Graph verifier" aria-describedby="desc-1-graph" data-key="graph" style="--role:#8d4a22"><circle class="hit" cx="382" cy="90" r="25"/><rect class="hit" x="366.0" y="74" width="118.0" height="41"/><circle class="halo" cx="382" cy="90" r="21"/><text class="node-label" x="408" y="91" text-anchor="start"><tspan x="408" dy="0">Graph</tspan><tspan x="408" dy="17">verifier</tspan></text></g><g role="button" tabindex="0" aria-label="Search verifier" aria-describedby="desc-1-search" data-key="search" style="--role:#8d4a22"><circle class="hit" cx="382" cy="215" r="25"/><rect class="hit" x="366.0" y="201" width="117.0" height="41"/><circle class="halo" cx="382" cy="215" r="21"/><text class="node-label" x="407" y="218" text-anchor="start"><tspan x="407" dy="0">Search</tspan><tspan x="407" dy="17">verifier</tspan></text></g><g role="button" tabindex="0" aria-label="Blind solver" aria-describedby="desc-1-solver" data-key="solver" style="--role:#245b8e"><circle class="hit" cx="260" cy="261" r="25"/><rect class="hit" x="202.0" y="247" width="116.0" height="61"/><circle class="halo" cx="260" cy="261" r="21"/><text class="node-label" x="260" y="301" text-anchor="middle"><tspan x="260" dy="0">Blind solver</tspan></text></g><g role="button" tabindex="0" aria-label="Final audit" aria-describedby="desc-1-audit" data-key="audit" style="--role:#8d4a22"><circle class="hit" cx="138" cy="215" r="25"/><rect class="hit" x="8.0" y="201" width="146.0" height="28"/><circle class="halo" cx="138" cy="215" r="21"/><text class="node-label" x="111" y="220" text-anchor="end"><tspan x="111" dy="0">Final audit</tspan></text></g><g role="button" tabindex="0" aria-label="Return for revision" aria-describedby="desc-1-revision" data-key="revision" style="--role:#526572"><rect class="hit" x="180" y="129" width="160" height="48"/><rect class="halo" x="183" y="133" width="154" height="39" rx="8"/></g><g role="button" tabindex="0" aria-label="Accepted QA pair" aria-describedby="desc-1-accepted" data-key="accepted" style="--role:#186952"><circle class="hit" cx="78" cy="275" r="25"/><rect class="hit" x="2.0" y="261" width="152.0" height="48"/><circle class="halo" cx="78" cy="275" r="12"/><text class="node-label" x="78" y="302" text-anchor="middle"><tspan x="78" dy="0">Accepted QA pair</tspan></text></g></svg>
+
+<div hidden><span id="desc-1-generator">Writes or revises one question using clues from the graph while keeping the reference answer fixed.</span><span id="desc-1-screening">Checks the draft for invalid evidence references, answer leakage, and obvious shortcuts.</span><span id="desc-1-critic">Assesses the individual draft for clarity, difficulty, and support from the cited evidence.</span><span id="desc-1-graph">Checks each clue against its cited passage and reconciles independent reviews before returning confirmed defects.</span><span id="desc-1-search">Uses the reference answer to search for rivals and checks each candidate against every clue.</span><span id="desc-1-solver">Receives only the question and tries to solve it without seeing the graph or reference answer.</span><span id="desc-1-audit">Reviews outstanding doubts about clues and rival answers, holding the question if a risk remains unresolved.</span><span id="desc-1-revision">The generator revises the affected clues, then submits the draft to the checks again.</span><span id="desc-1-accepted">The question is accepted once the reference answer is supported and the observed risks are resolved.</span></div></figure></div></div>
+        <dialog id="map-enlarged-loop" aria-labelledby="map-enlarged-title">
+          <header>
+            <h3 id="map-enlarged-title"></h3>
+            <button type="button" class="close" aria-label="Close enlarged loop" autofocus>×</button>
+          </header>
+        </dialog>
+        <div class="tip" role="tooltip" hidden></div><dialog id="map-loop-film" aria-labelledby="map-film-heading">
+          <header>
+            <h3 id="map-film-heading"></h3>
+            <button class="close" type="button" aria-label="Close animation" autofocus>×</button>
+          </header>
+          <div class="film-host">
+        <figure class="method-figure graph-film" id="graph-film-title" hidden aria-label="Evidence graph construction">
+          <div class="graph-canvas">
+            <dl class="graph-legend" aria-label="Graph notation in this stage" hidden>
+              <div><dt>Node</dt><dd><i class="node-key" aria-hidden="true"></i><span data-node-key></span></dd></div>
+              <div><dt>Edge</dt><dd><i class="edge-key" aria-hidden="true"></i><span data-edge-key></span></dd></div>
+            </dl>
+            <div class="graph-legend evidence-key" role="group" aria-label="Edge roles" hidden>
+              <span><i aria-hidden="true"></i>Paths to the answer</span><span data-context-key hidden><i aria-hidden="true"></i>Supporting context</span>
+            </div>
+            <img class="graph-poster" src="assets/evidence-graph-with-context.png" alt="Two solid paths lead from John Wenham and Werner Kissling to the reference answer, Fulham Town Hall. Dashed edges connect Christina Broom to her contemporary Lallie Charles, Lallie’s sister Rita Martin, and fellow blue plaque recipient Irene Barclay.">
+            <svg class="graph-drawing evidence-roles" hidden viewBox="0 -16 560 469" role="img" aria-label="Building an evidence graph from hyperlinked pages">
+              <desc>Three stacks group Wikipedia articles by subject and entity type. The top article from the Architecture stack becomes the anchor for hyperlink expansion. Pages become entities and links become supported relationships. From a selected answer, two chains are traced backward. Neighboring claims supply supporting context for entities on the paths. In the final graph, solid arrows trace the paths to Fulham Town Hall and dashed arrows show the supporting context retained around Christina Broom.</desc>
+            </svg>
+          </div>
+          <figcaption class="film-timeline" hidden>
+            <div class="figure-controls" hidden><button type="button" data-play>Pause</button></div>
+            <div class="film-chapters module-steps" role="group" aria-label="Jump to a stage of graph construction">
+              <button type="button" data-start="0">Hyperlink subgraph</button>
+              <button type="button" data-start="14.8">Claim extraction</button>
+              <button type="button" data-start="24.8">Evidence graph</button>
+            </div>
+            <input type="range" min="0" max="1000" value="0" step="1" aria-label="Scrub the evidence graph animation">
+            <span class="film-clock"><span data-time>0:00</span> / <span class="film-duration">0:49</span></span>
+          </figcaption>
+        </figure>
+        <div class="synthesis-player" hidden>
+          <div class="synthesis-picker" hidden>
+            <div class="loop-tabs" role="tablist" aria-label="Task synthesis loop">
+              <button type="button" role="tab" id="throughput-tab" aria-controls="throughput-animation" aria-selected="true">High-throughput</button>
+              <button type="button" role="tab" id="verification-tab" aria-controls="verification-animation" aria-selected="false" tabindex="-1">Verification-guided</button>
+            </div>
+          </div>
+          <div class="method-figure synthesis-panels">
+            <div class="synthesis-loop" id="throughput-animation" data-method="throughput">
+              <h3 class="loop-title" id="throughput-title">High-throughput task synthesis</h3>
+              <div class="synthesis-pair">
+                <div class="workflow-guide" hidden>
+                  <strong class="workflow-heading" data-workflow-step></strong>
+                  <svg class="workflow-map" viewBox="-125 -87 250 179" aria-hidden="true"></svg>
+                </div>
+                <div class="synthesis-example">
+                  <div class="synthesis-caption"></div>
+                  <svg class="synthesis-drawing" hidden role="img" aria-labelledby="throughput-title throughput-description">
+                    <desc id="throughput-description">The first batch is too vague. After each revision, the drafts are screened and ranked before the top question goes to a blind solver. The first search exposes a shortcut. The revised question requires two sources to identify Harbor Hall.</desc>
+                  </svg>
+                </div>
+              </div>
+              <div class="synthesis-footer">
+                <div class="film-timeline" hidden>
+                  <div class="loop-scrubber">
+                    <div class="module-steps" role="group" aria-label="Jump to a module"></div>
+                    <input type="range" min="0" max="1000" value="0" step="1" aria-label="Scrub the high-throughput task synthesis animation">
+                    <span class="module-hint" aria-hidden="true" hidden></span>
+                  </div>
+                  <div class="figure-controls" hidden><button type="button" data-play>Pause</button></div>
+                  <span class="film-clock"><span data-time>0:00</span> / <span class="film-duration">0:47</span></span>
+                  <label class="module-picker">
+                    <span data-module-name></span>
+                    <select aria-label="Jump to a module by name and time"></select>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="synthesis-loop" id="verification-animation" data-method="verification">
+              <h3 class="loop-title" id="verification-title">Verification-guided task synthesis</h3>
+              <div class="synthesis-pair">
+                <div class="workflow-guide" hidden>
+                  <strong class="workflow-heading" data-workflow-step></strong>
+                  <svg class="workflow-map" viewBox="-125 -87 250 179" aria-hidden="true"></svg>
+                </div>
+                <div class="synthesis-example">
+                  <div class="synthesis-caption"></div>
+                  <svg class="synthesis-drawing" hidden role="img" aria-labelledby="verification-title verification-description">
+                    <desc id="verification-description">Two clues about Harbor Hall become a draft question. The draft passes screening and review, but Market Hall also fits. Revising the clock clue distinguishes the two halls before a blind search and final audit.</desc>
+                  </svg>
+                </div>
+              </div>
+              <div class="synthesis-footer">
+                <div class="film-timeline" hidden>
+                  <div class="loop-scrubber">
+                    <div class="module-steps" role="group" aria-label="Jump to a module"></div>
+                    <input type="range" min="0" max="1000" value="0" step="1" aria-label="Scrub the verification-guided task synthesis animation">
+                    <span class="module-hint" aria-hidden="true" hidden></span>
+                  </div>
+                  <div class="figure-controls" hidden><button type="button" data-play>Pause</button></div>
+                  <span class="film-clock"><span data-time>0:00</span> / <span class="film-duration">1:04</span></span>
+                  <label class="module-picker">
+                    <span data-module-name></span>
+                    <select aria-label="Jump to a module by name and time"></select>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></dialog>
+      </div>
+    </section>
+
+    <section class="training-section" id="training" aria-labelledby="training-title">
+      <h2 id="training-title">Training</h2>
+      <p class="chapter-subtitle method-subtitle">After SFT, we train the agent on harder questions <br>using two rounds of async RL with an outcome-gated reward.</p>
+
+      <article class="training-card" aria-labelledby="training-cycle-title">
+        <h3 class="results-panel-title" id="training-cycle-title"><span>The self-improving training loop</span></h3>
+        <div class="training-paper-panels">
+          <div class="training-feedback-loop" role="group" aria-label="Verified questions train the policy. The updated policy tests candidate questions, and its search feedback guides synthesis for the next training set.">
+            <div class="cycle-step cycle-pool">
+              <button type="button" aria-expanded="false" aria-controls="cycle-note-pool">
+                <span class="cycle-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><ellipse cx="10" cy="5" rx="6.5" ry="2.6"/><path d="M3.5 5v9c0 3.6 13 3.6 13 0V5M3.5 9.5c0 3.6 13 3.6 13 0"/></svg></span>
+                <strong>Training task pool</strong><small>Verified questions</small>
+              </button>
+              <span class="cycle-note" id="cycle-note-pool" hidden>The pool combines newly synthesized questions with earlier ones that still challenge the current policy.</span>
+            </div>
+            <span class="cycle-across cycle-out">Train on these questions</span>
+            <div class="cycle-step cycle-train">
+              <button type="button" aria-expanded="false" aria-controls="cycle-note-train">
+                <span class="cycle-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14"/><path stroke-width="3.5" d="M7 4v2m6 3v2m-7 3v2"/></svg></span>
+                <strong>Policy training</strong><small>SFT / RL</small>
+              </button>
+              <span class="cycle-note" id="cycle-note-train" hidden>During SFT, the agent learns from search demonstrations. During RL, it tackles harder questions through its own searches.</span>
+            </div>
+            <span class="cycle-turn cycle-down" aria-hidden="true"></span>
+            <div class="cycle-step cycle-test">
+              <button type="button" aria-expanded="false" aria-controls="cycle-note-test">
+                <span class="cycle-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="8" cy="8" r="5"/><path d="m12 12 5 5"/></svg></span>
+                <strong>Test candidate questions</strong><small>Use the updated policy</small>
+              </button>
+              <span class="cycle-note" id="cycle-note-test" hidden>The updated policy retries questions from the pool to see which still require sustained investigation and are worth carrying into the next round.</span>
+            </div>
+            <span class="cycle-across cycle-back">Use search feedback</span>
+            <div class="cycle-step cycle-revise">
+              <button type="button" aria-expanded="false" aria-controls="cycle-note-revise">
+                <span class="cycle-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 4h9v3M4 4v12h9v-3M8 12l2.4 2.1L17 7.5"/></svg></span>
+                <strong>Select or revise questions</strong><small>Prepare the next training set</small>
+              </button>
+              <span class="cycle-note" id="cycle-note-revise" hidden>Search feedback guides which questions to keep or revise. We use the high-throughput loop for SFT and the verification-guided loop for RL.</span>
+            </div>
+            <span class="cycle-turn cycle-up" aria-hidden="true"></span>
+          </div>
+          <figure class="training-run" id="training-progress" aria-labelledby="training-progress-title">
+            <div class="run-chart">
+              <svg class="run-trend" viewBox="0 0 14 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <ol class="run-stages" aria-label="Training stages and checkpoint accuracy">
+                <li class="checkpoint"><span class="run-name">Base</span><b class="run-value">17.5%</b></li>
+                <li class="build-tasks"><span class="run-name">Synthesis Loop</span><span class="run-meta">High-throughput</span></li>
+                <li class="checkpoint"><span class="run-name">SFT</span><span class="run-meta">600 steps</span><b class="run-value">46.8%</b></li>
+                <li class="build-tasks"><span class="run-name">Synthesis Loop</span><span class="run-meta">Verification-guided</span></li>
+                <li class="checkpoint"><span class="run-name"><span class="full-round">Round 1 RL</span><span class="short-round">RL 1</span></span><span class="run-meta">150 steps</span><b class="run-value">69.6%</b></li>
+                <li class="build-tasks"><span class="run-name">Synthesis Loop</span><span class="run-meta">Verification-guided</span></li>
+                <li class="checkpoint"><span class="run-name"><span class="full-round">Round 2 RL</span><span class="short-round">RL 2</span></span><span class="run-meta">50 steps</span><b class="run-value">73.1%</b></li>
+              </ol>
+            </div>
+            <figcaption id="training-progress-title">Training progress on our internal evaluation set across SFT and two rounds of RL.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="training-card reward-checklist" id="training-reward" aria-labelledby="training-reward-title">
+        <header>
+          <h3 class="results-panel-title" id="training-reward-title"><span>An outcome-gated reward for RL</span></h3>
+          <p class="question"><b>Example</b> Which other comic by the writer of <i>Ember</i> was illustrated by the 2024 Prize winner?</p>
+        </header>
+        <div class="reward-layout">
+          <figure class="graph">
+            <figcaption><strong>Evidence graph</strong><small>4 required claims</small></figcaption>
+            <svg viewBox="0 0 330 211" role="img" aria-label="A: Mira wrote Ember. B: Mira wrote Dawn. C: Leo won the 2024 Prize. D: Leo illustrated Dawn.">
+              <path class="g-link" d="M54 39V84 M276 39V84 M54 120V177Q54 191 68 191H110 M276 120V177Q276 191 262 191H220"/>
+              <path class="g-arrow" d="M50 81l4 7 4-7z M272 81l4 7 4-7z M108 187l7 4-7 4z M222 187l-7 4 7 4z"/>
+              <g text-anchor="middle">
+                <rect class="g-node" x="11" y="7" width="86" height="32" rx="8"/><text class="g-name" x="54" y="28">Ember</text>
+                <rect class="g-node" x="233" y="7" width="86" height="32" rx="8"/><text class="g-name" x="276" y="28">2024 Prize</text>
+                <rect class="g-node" x="11" y="88" width="86" height="32" rx="8"/><text class="g-name" x="54" y="109">Mira</text>
+                <rect class="g-node" x="233" y="88" width="86" height="32" rx="8"/><text class="g-name" x="276" y="109">Leo</text>
+                <rect class="g-node g-answer" x="114" y="175" width="102" height="32" rx="8"/><text class="g-name" x="165" y="196">Dawn</text>
+              </g>
+              <g transform="translate(54 63)"><circle class="g-tag" r="8.5"/><text class="g-letter" text-anchor="middle" y="4">A</text><text class="g-verb" x="14" y="4.5">written by</text></g>
+              <g transform="translate(54 147)"><circle class="g-tag" r="8.5"/><text class="g-letter" text-anchor="middle" y="4">B</text><text class="g-verb" x="14" y="4.5">wrote</text></g>
+              <g transform="translate(276 63)"><circle class="g-tag g-omitted" r="8.5"/><text class="g-letter" text-anchor="middle" y="4">C</text><text class="g-verb" text-anchor="end" x="-14" y="4.5">awarded to</text></g>
+              <g transform="translate(276 147)"><circle class="g-tag g-omitted" r="8.5"/><text class="g-letter" text-anchor="middle" y="4">D</text><text class="g-verb" text-anchor="end" x="-14" y="4.5">drew</text></g>
+            </svg>
+          </figure>
+          <ol class="claim-events" aria-label="Five search events">
+            <li><h4>Search begins</h4></li>
+            <li><h4>Evidence found</h4> <span class="tag">A</span> <span class="tag">B</span> <span class="tag">C</span></li>
+            <li class="artifact">
+              <h4>Compaction notes</h4>
+              <dl class="memory">
+                <dt>Saved in the notes</dt><dd><span class="tag">A</span> “Mira wrote <i>Ember</i>.”</dd>
+                <dt>Lost during compaction</dt><dd><span class="tag lost">B</span> <span class="tag lost">C</span></dd>
+              </dl>
+            </li>
+            <li><h4>Search resumes</h4> <span class="recovered">Recovered <span class="tag">B</span></span></li>
+            <li class="artifact">
+              <h4>Final report</h4>
+              <div class="covered-claims" aria-label="Report covers claims A and B"><span class="tag">A</span> <span class="tag">B</span></div>
+              <blockquote>“Mira wrote both <i>Ember</i> and <i>Dawn</i>, so my answer is <i>Dawn</i>.”</blockquote>
+              <div class="missing-claims">Missing from the report
+                <ul>
+                  <li><span class="tag lost">C</span> Leo won the 2024 Prize.</li>
+                  <li><span class="tag lost">D</span> Leo illustrated <i>Dawn</i>.</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <footer class="score-checklist" aria-labelledby="reward-score-title">
+          <div class="score-intro">
+            <h4 id="reward-score-title">Reward calculation</h4>
+            <p class="equation-line">R = Y(1 − 0.2Q − 0.1L) <strong>= 0.85</strong></p>
+            <p class="score-note"><b>Y = 1</b> for a correct answer and <b>Y = 0</b> for an incorrect answer.</p>
+          </div>
+          <div class="claim-matrix">
+            <table aria-label="Four required claims used for both fractions">
+              <thead>
+                <tr><th scope="col">Required claims</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col"><span class="visually-hidden">Fraction</span></th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Missing from report</th>
+                  <td><span class="unmarked" aria-hidden="true">·</span><span class="visually-hidden">Not counted</span></td>
+                  <td><span class="unmarked" aria-hidden="true">·</span><span class="visually-hidden">Not counted</span></td>
+                  <td><span class="marked" aria-hidden="true">×</span><span class="visually-hidden">Counted</span></td>
+                  <td><span class="marked" aria-hidden="true">×</span><span class="visually-hidden">Counted</span></td>
+                  <td>Q = 2/4</td>
+                </tr>
+                <tr>
+                  <th scope="row">Lost from notes</th>
+                  <td><span class="unmarked" aria-hidden="true">·</span><span class="visually-hidden">Not counted</span></td>
+                  <td><span class="marked" aria-hidden="true">×</span><span class="visually-hidden">Counted</span></td>
+                  <td><span class="marked" aria-hidden="true">×</span><span class="visually-hidden">Counted</span></td>
+                  <td><span class="unmarked" aria-hidden="true">·</span><span class="visually-hidden">Not counted</span></td>
+                  <td>L = 2/4</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="score-note">Both Q and L are normalized by the total number of required claims.</p>
+          </div>
+        </footer>
+      </article>
+
+      <figure class="training-card" data-training="async" aria-labelledby="training-async-title">
+        <h3 class="results-panel-title" id="training-async-title"><span>The asynchronous RL scheduler</span></h3>
+        <div class="async-intro">
+          <p>All numbers are for illustration only.</p>
+          <p><span>A–F</span> label six questions. Each bar tracks a rollout, and 3/4 means three have finished.</p>
+        </div>
+        <div class="async-demo" hidden aria-hidden="true">
+          <div class="async-update">
+            <div class="async-questions">
+              <strong>Questions</strong>
+              <div class="async-attempts"></div>
+            </div>
+            <span class="async-flow"></span>
+            <div class="async-buffer">
+              <strong>Buffer</strong>
+              <div class="async-slots"></div>
+              <b data-waiting></b>
+            </div>
+            <span class="async-flow"></span>
+            <div class="async-learner">
+              <strong>Model version</strong>
+              <div class="async-meter">
+                <svg viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="46"/>
+                  <circle cx="50" cy="50" r="46" data-ring/>
+                </svg>
+                <span data-policy></span>
+              </div>
+              <div class="async-batch">Training batch<b data-count></b></div>
+            </div>
+          </div>
+          <div class="async-history">
+            <div class="async-tokens">
+              <div class="async-token-labels">
+                <span>Model version</span>
+                <strong><span class="async-full">B’s fourth search</span><span class="async-short">B · Search 4</span></strong>
+                <span>Token age</span>
+              </div>
+            </div>
+          </div>
+          <svg class="async-journey" focusable="false"></svg>
+        </div>
+        <figcaption class="async-caption" id="async-step">In this example, one training batch contains eight questions. The buffer collects a question once all four rollouts finish and their scores vary. Training starts with the first four questions while B and F keep searching. The next four complete the same batch. The model updates once, from version 8 to version 9. B’s fourth rollout continues with version 9, and B enters the buffer for the next batch. Each token’s age is the number of updates since the model generated it. In this example, the model masks tokens more than four updates old.</figcaption>
+        <div class="async-controls film-timeline" hidden>
+          <div class="figure-controls">
+            <button type="button" class="async-playback" data-play aria-label="Play animation">Play</button>
+          </div>
+          <div class="film-chapters module-steps" role="group" aria-label="Replay a scheduler chapter"></div>
+          <input type="range" min="0" max="64" step="0.1" value="0" aria-label="RL scheduler animation" aria-describedby="async-step">
+          <span class="async-time"><b>0:00</b> / <span>1:04</span></span>
+        </div>
+      </figure>
+    </section>
+  </main>
+  <footer class="wrap project-footer">
+    <div class="citation" id="citation">
+      <h2>Citation</h2>
+      <div class="citation-card">
+        <button class="citation-copy" type="button" hidden>
+          <svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><rect x="6" y="6" width="9" height="10" rx="1.6"/><path d="M11.5 4v-.5A1.5 1.5 0 0 0 10 2H4a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 4 12h.5"/></svg>
+          <span>Copy BibTeX</span>
+        </button>
+        <pre><code id="citation-bibtex">@misc{miao2026cirrussearch,
+  author = {Siqi Miao and Xuehan Xiong and Youbao Tang and Bo Wu and Pan Li and Ting Yu},
+  title  = {Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis},
+  year   = {2026},
+  eprint = {2612.28290},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2612.28290}
+}</code></pre>
+      </div>
+      <span class="visually-hidden" role="status" id="citation-status"></span>
+    </div>
+    <div class="footer-signature">
+      <p class="project-wordmark"><img src="assets/cirrus-search-lens.png" width="28" height="28" alt=""><span>Cirrus-Search</span></p>
+      <p class="site-credit">Website by <a href="https://siqi.fyi" target="_blank" rel="noopener">Siqi Miao</a></p>
+    </div>
+  </footer>
+</body>
 </html>

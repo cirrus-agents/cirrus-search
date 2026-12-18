@@ -1,0 +1,105 @@
+.synthesis-card {
+  --card-surface:#fdfefe;
+  margin:var(--subtitle-card-gap) auto 0;
+  padding-bottom:20px;
+  border:1px solid #c4d4de;
+  border-radius:16px;
+  background:var(--card-surface);
+  font: 16px/1.35 Carlito,Arial,sans-serif;
+
+  .composition { margin-inline:18px; display:grid; grid-template-columns:27% minmax(0,1fr); gap:5%; align-items:center; position:relative }
+  .shared,.loops { min-width:0; z-index:1 }
+  .shared { text-align:center; container-type:inline-size }
+  .shared h3 { font-size:clamp(18px,2.1vw,22px); line-height:1.12; letter-spacing:-.025em }
+  .entity-key { margin:5px 0 8px; font-size:15px; color:var(--mute) }
+  .cirrus-column { display:block; width:100%; height:auto; font-family:Carlito,Arial,sans-serif }
+  .branches { position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; overflow:visible }
+  .branches>path { fill:none; stroke:#718b9a; stroke-width:1.45; stroke-linejoin:round; stroke-linecap:round }
+  .branches .fork { fill:white; stroke:#718b9a; stroke-width:1.1 }
+  .branches .highlight { stroke:#315e77; stroke-width:2 }
+  .loops { display:grid; row-gap:12px; background:var(--card-surface) }
+  .loop {
+    min-width:0; display:grid; align-items:center;
+    grid-template-columns:minmax(0,1fr) minmax(148px,.44fr);
+    padding-inline:5px 9px;
+  }
+  .route1 { border-top:1px solid #dbe5ea; padding-top:14px }
+  .caption { grid-column:2; grid-row:1; container-type:inline-size }
+  .loop-heading { display:flex; align-items:center; gap:6px; margin-bottom:9px }
+  .loop-heading h3 { font-size:clamp(16px,9.85cqi,20px); white-space:nowrap; line-height:1.12; letter-spacing:-.025em }
+  .loop-purpose { max-width:24ch; font-size:16px; line-height:1.3; text-wrap:balance; color:#506571 }
+  .ring { grid-column:1; grid-row:1; width:100%; height:auto; display:block; overflow:visible; mix-blend-mode:multiply }
+  .ring image { pointer-events:none }
+  .ring [data-key] { cursor:pointer; outline:none }
+  .hit { fill:transparent; stroke:none }
+  .halo { opacity:0; fill:none; stroke:var(--role); stroke-width:1.8; pointer-events:none }
+  .node-label { font:700 18px Carlito,Arial,sans-serif; fill:var(--role); pointer-events:none }
+  .active .halo,[data-key]:focus-visible .halo { opacity:1 }
+  .active .node-label,[data-key]:focus-visible .node-label { text-decoration:underline; text-underline-offset:3px }
+  .tip { position:fixed; z-index:12; width:max-content; max-width:min(320px,calc(100vw - 20px)); padding:8px 12px; background:#233e57; color:white; border-radius:5px; pointer-events:none }
+  .expand-loop { display:none }
+  .watch-loop { display:inline-flex; align-items:center; gap:7px; min-height:32px; width:max-content; margin-top:9px; padding:0 2px; border:0; background:transparent; color:#2c5c77; font:700 15px/1.15 Carlito,Arial,sans-serif; white-space:nowrap; cursor:pointer }
+  .watch-loop svg { display:block; flex:none }
+  /* Align the play icon with the text from cap height to baseline. */
+  .watch-loop span { display:block; line-height:1; text-box:trim-both cap alphabetic }
+  .watch-loop:hover { text-decoration:underline; text-underline-offset:3px }
+  .caption .watch-loop { min-height:30px; margin-top:14px; padding:0; letter-spacing:-.015em }
+  .watch-graph { margin:7px 0 0 }
+  @container (width < 208px) {
+    .watch-graph { font-size:13px }
+  }
+  @container (width < 185px) {
+    .caption .watch-loop { font-size:14px; gap:5px }
+  }
+  @container (width < 178px) {
+    .caption .watch-loop { font-size:13px }
+  }
+  dialog { padding:0; width:min(878px,calc(100% - 24px)); max-height:calc(100dvh - 24px); overflow:auto; color:var(--ink); background:white; border:1px solid #a3b7c3; border-radius:10px }
+  dialog::backdrop { background:#243b505a }
+  dialog>header { display:flex; align-items:center; justify-content:space-between; padding:8px 14px; border-bottom:1px solid #d4dfe6 }
+  dialog>header h3 { font-size:20px }
+  @media(max-width:510px) {
+    #map-loop-film:has(.graph-film:not([hidden]))>header h3 { font-size:clamp(16px,5vw,20px) }
+  }
+  .close { width:32px; height:32px; border:0; background:transparent; color:#36546b; font-size:26px; cursor:pointer }
+  #map-enlarged-loop { width:min(500px,calc(100% - 28px)); padding:0 12px 12px }
+  .film-host .graph-film,.film-host .synthesis-player,.film-host .synthesis-panels { margin:0; border:0; border-radius:0 }
+  .film-host .synthesis-picker,.film-host .synthesis-loop[inert] { display:none }
+  .film-host .synthesis-loop { grid-template-columns:minmax(0,1fr) }
+  .film-host .synthesis-cue { text-wrap:pretty }
+  .film-host .synthesis-pair { background:white }
+  .film-host .graph-drawing { max-height:min(480px,60dvh); width:100% }
+  [hidden] { display:none }
+}
+html:has(#map-loop-film[open], #map-enlarged-loop[open]) { overflow:hidden; scrollbar-gutter:stable }
+@media(max-width:940px) {
+  .synthesis-card {
+    .composition { grid-template-columns:33% minmax(0,1fr); gap:6% }
+    .loop { grid-template-columns:minmax(0,1fr); gap:8px; padding-inline:0; text-align:center }
+    .caption { display:contents }
+    .loop-heading { grid-row:1; justify-content:center; margin:0 }
+    .loop-heading h3 { font-size:clamp(18px,2.1vw,22px) }
+    .ring { grid-row:2; max-width:418px; justify-self:center }
+    .loop-purpose { max-width:none; padding-inline:8px; font-size:15px }
+    .caption .watch-loop, .watch-graph { justify-self:center; margin-top:3px; min-height:36px }
+  }
+}
+@media(max-width:950px) {
+  .synthesis-card .film-host .workflow-map { max-height:19dvh }
+  .synthesis-card .film-host .synthesis-drawing { max-height:33dvh }
+}
+@media(max-width:760px) {
+  .synthesis-card {
+    padding-bottom:14px;
+    .composition { margin-inline:14px }
+    .expand-loop { display:grid; place-items:center; flex:none; width:25px; height:25px; padding:0; border:0; background:transparent; color:#58798e; cursor:zoom-in }
+    .film-host .film-timeline { position:sticky; bottom:0 }
+  }
+}
+@media(max-width:650px) {
+  .synthesis-card {
+    .composition { grid-template-columns:minmax(0,1fr); gap:12px }
+    .branches { display:none }
+    .shared { width:min(100%,276px); justify-self:center }
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <!-- arrow-up-right-from-square, Font Awesome Free 6.7.2, Copyright 2024 Fonticons, Inc.
+       https://fontawesome.com/icons/arrow-up-right-from-square
+       CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+       Recolored and scaled for the paper; outline converted from its PDF icon. -->
+  <path fill="#315b82" d="M45 0C42.512 0 40.5 2.012 40.5 4.5C40.5 6.988 42.512 9 45 9L56.629 9L28.32 37.32C26.562 39.078 26.562 41.934 28.32 43.691C30.078 45.449 32.934 45.449 34.691 43.691L63 15.371L63 27C63 29.488 65.012 31.5 67.5 31.5C69.988 31.5 72 29.488 72 27L72 4.5C72 2.012 69.988 0 67.5 0Z
+    M11.25 4.5C5.035 4.5 0 9.535 0 15.75L0 60.75C0 66.965 5.035 72 11.25 72L56.25 72C62.465 72 67.5 66.965 67.5 60.75L67.5 45C67.5 42.512 65.488 40.5 63 40.5C60.512 40.5 58.5 42.512 58.5 45L58.5 60.75C58.5 61.988 57.488 63 56.25 63L11.25 63C10.012 63 9 61.988 9 60.75L9 15.75C9 14.512 10.012 13.5 11.25 13.5L27 13.5C29.488 13.5 31.5 11.488 31.5 9C31.5 6.512 29.488 4.5 27 4.5Z"/>
+</svg>
