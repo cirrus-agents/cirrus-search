@@ -1,8 +1,12 @@
 <h3 align="center">
-  <picture>
+  <a href="docs/assets/readme-masthead.png#gh-light-mode-only"><picture>
     <source media="(max-width: 620px)" srcset="docs/assets/readme-masthead-mobile.png">
     <img src="docs/assets/readme-masthead.png" width="840" alt="Cirrus-Search — Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis">
-  </picture>
+  </picture></a>
+  <a href="docs/assets/readme-masthead-dark.png#gh-dark-mode-only"><picture>
+    <source media="(max-width: 620px)" srcset="docs/assets/readme-masthead-mobile-dark.png">
+    <img src="docs/assets/readme-masthead-dark.png" width="840" alt="Cirrus-Search — Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis">
+  </picture></a>
 </h3>
 
 <p align="center">
@@ -15,9 +19,9 @@
 </p>
 
 <p align="center">
-  <sup>1</sup>&nbsp;<picture><img src="docs/assets/georgia-tech.png" height="22" align="middle" alt="Georgia Institute of Technology"></picture> &emsp;
-  <sup>2</sup>&nbsp;<picture><img src="docs/assets/google-cloud-ai.png" height="29" align="middle" alt="Google Cloud AI"></picture> &emsp;
-  <sup>3</sup>&nbsp;<picture><img src="docs/assets/google-research.png" height="21" align="middle" alt="Google Research"></picture>
+  <picture><img src="docs/assets/readme-georgia-tech.png" height="44" alt="1. Georgia Institute of Technology"></picture>
+  <picture><img src="docs/assets/readme-google-cloud-ai.png" height="44" alt="2. Google Cloud AI"></picture>
+  <picture><img src="docs/assets/readme-google-research.png" height="44" alt="3. Google Research"></picture>
 </p>
 
 <p align="center">Trained on Google Cloud’s Managed Training Clusters (<a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/training-clusters/overview">MTC&nbsp;↗</a>).</p>
